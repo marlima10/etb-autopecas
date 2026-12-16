@@ -1,0 +1,9 @@
+{% extends 'layouts/base.html' %}
+{% block titulo %}Fornecedores{% endblock %}
+{% block conteudo %}
+<section class="painel"><h2><i aria-hidden="true" class="bi bi-truck"></i> {{ 'Editar fornecedor' if atual else 'Novo fornecedor' }}</h2>
+<form method="post" class="form-fornecedor">{% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
+<label>Nome do fornecedor<input name="nome" class="form-control" required value="{{ nome }}"></label>
+<button class="botao primario">Salvar fornecedor</button>{% if atual %}<a class="botao" href="{{ url_for('empresas.fornecedores') }}">Cancelar</a>{% endif %}</form></section>
+<section class="painel bloco"><h2>Fornecedores cadastrados</h2>{% for f in fornecedores %}<div class="fornecedor"><span>{{ f.nome }}</span><a href="{{ url_for('empresas.fornecedores', fornecedor_id=f.id) }}">Editar</a></div>{% else %}<p>Nenhum fornecedor cadastrado.</p>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{% endblock %} · ETB Autopeças</title>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+{% set fonte_texto = url_for('static', filename='fonts/inter.woff2') %}
+{% set fonte_icones = url_for('static', filename='vendor/icons/fonts/bootstrap-icons.woff2') %}
+<link rel="preload" href="{{ fonte_texto }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ fonte_icones }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/icons/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+{# As fontes usam as mesmas URLs versionadas do preload. A declaração dos ícones substitui a do CSS do fornecedor. #}
+<style>
+@font-face { font-family: Inter; src: url("{{ fonte_texto }}") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: bootstrap-icons; src: url("{{ fonte_icones }}") format("woff2"); font-display: block; }
+</style>
+<script defer src="{{ url_for('static', filename='js/catalogo.js') }}"></script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="marca" href="{{ url_for('paginas.catalogo') }}"><i aria-hidden="true" class="bi bi-boxes"></i><span><strong>ETB</strong>Autopeças</span></a>
+<nav aria-label="Menu principal">
+{% for rota, rotulo, icone in [('paginas.catalogo','Catálogo','grid'),('paginas.cadastro','Cadastro','file-earmark-plus'),('empresas.fornecedores','Fornecedores','truck')] %}
+<a href="{{ url_for(rota) }}"{% if request.endpoint == rota or (rota == 'paginas.catalogo' and request.endpoint == 'paginas.detalhes') %} aria-current="page"{% endif %}><i aria-hidden="true" class="bi bi-{{ icone }}"></i><span class="rotulo" data-rotulo="{{ rotulo }}">{{ rotulo }}</span></a>
+{% endfor %}
+</nav>
+<div class="local"><span></span> Estação local</div>
+</aside>
+<div class="workspace"><header><h1>{{ self.titulo() }}</h1></header>
+<main>{% block conteudo %}{% endblock %}</main></div>
+</body></html>

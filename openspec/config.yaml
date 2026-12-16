@@ -1,0 +1,22 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Language: pt-BR
+  Escreva os artefatos em português do Brasil. Mantenha títulos estruturais,
+  SHALL/MUST, WHEN, THEN e AND do OpenSpec em inglês.
+  Catálogo ETB local, para uso em uma estação, com Python, Flask, SQLite,
+  HTML, CSS, JavaScript e Bootstrap local. PyMuPDF entra na etapa de PDFs.
+  Um produto ETB tem identidade própria. Códigos são texto. Uma referência
+  é identificada pelo fornecedor, código original e variante.
+  Há quatro recortes preliminares. Aceite qualquer número de fornecedores.
+  Os PDFs integrais ainda serão analisados. Use dados isolados em testes.
+rules:
+  proposal:
+    - Delimite o escopo e as decisões ainda pendentes.
+  specs:
+    - Descreva resultados observáveis com cenários normais e de conflito.
+  design:
+    - Considere integridade dos dados, operação offline e impacto no banco existente.
+  tasks:
+    - Para cada comportamento novo, comece por um teste que falhe pelo motivo esperado.
+    - Inclua validação da mudança e execução da suíte completa antes de arquivar.

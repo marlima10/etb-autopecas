@@ -1,0 +1,65 @@
+{% extends 'layouts/base.html' %}
+{% block titulo %}{{ 'Editar peça' if editando else 'Cadastro de peça' }}{% endblock %}
+{% macro linha(ref) %}
+<div class="linha linha-ref">
+<label>Fornecedor<select class="form-select" name="fornecedor_id"><option value="">Selecionar fornecedor</option>{% for f in fornecedores %}<option value="{{ f.id }}" {% if f.id|string == ref.fornecedor_id|string %}selected{% endif %}>{{ f.nome }}</option>{% endfor %}</select></label>
+<label>Código original<input class="form-control" name="codigo_original" value="{{ ref.codigo_original }}"></label>
+<label>Variante<input class="form-control" name="variante" value="{{ ref.variante }}"></label>
+<button type="button" class="modo remover" aria-label="Remover referência" title="Remover referência"><i aria-hidden="true" class="bi bi-trash"></i></button>
+</div>
+{% endmacro %}
+{% macro linha_aplicacao(a) %}
+<div class="linha linha-aplicacao">
+<label>Montadora<input class="form-control" name="montadora" value="{{ a.montadora or '' }}"></label>
+<label>Modelo<input class="form-control" name="modelo" value="{{ a.modelo or '' }}"></label>
+<label>Trecho da aplicação<input class="form-control" name="aplicacao_texto" value="{{ a.texto or '' }}"></label>
+<button type="button" class="modo remover" aria-label="Remover aplicação" title="Remover aplicação"><i aria-hidden="true" class="bi bi-trash"></i></button>
+</div>
+{% endmacro %}
+{% block conteudo %}
+{% set principal = midias|selectattr('principal')|first %}
+<nav class="abas" aria-label="Seções da ficha"><a href="#gerais"><i aria-hidden="true" class="bi bi-file-earmark-text"></i> Dados gerais</a><a href="#caracteristicas"><i aria-hidden="true" class="bi bi-rulers"></i> Características</a><a href="#referencias"><i aria-hidden="true" class="bi bi-tags"></i> Referências</a><a href="#aplicacoes"><i aria-hidden="true" class="bi bi-car-front"></i> Aplicações</a><a href="#midias"><i aria-hidden="true" class="bi bi-images"></i> Fotos e desenhos</a></nav>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="ficha_tecnica" value="1">
+{% if erro %}<div role="alert" class="alert alert-danger">{{ erro }}</div>{% endif %}
+<div class="gerais" id="gerais">
+<div class="painel resumo">{% if principal %}<img class="foto-principal" src="{{ url_for('.midia', midia_id=principal.id) }}" alt="Foto principal">{% else %}<div class="simbolo"><i aria-hidden="true" class="bi bi-box-seam"></i></div>{% endif %}<strong>{{ produto.codigo_etb or 'Nova peça' }}</strong><span>{{ produto.nome or 'Cadastro manual' }}</span></div>
+<section class="painel"><h2><i aria-hidden="true" class="bi bi-tag"></i> Identificação</h2><div class="campos">
+<label>Código ETB<input name="codigo_etb" class="form-control" required value="{{ produto.codigo_etb }}" autocomplete="off"></label>
+<label>Nome da peça<input name="nome" class="form-control" required value="{{ produto.nome }}"></label>
+<label>Categoria<input name="categoria" class="form-control" list="categorias" value="{{ produto.categoria or '' }}"><datalist id="categorias">{% for cat in (['Induzidos','Bobinas','Solenoides'] + categorias)|unique %}<option value="{{ cat }}"></option>{% endfor %}</datalist></label>
+<label>Unidade<input name="unidade" class="form-control" value="{{ produto.unidade or '' }}"></label>
+<label class="amplo">Descrição<textarea class="form-control" name="descricao" rows="2">{{ produto.descricao or '' }}</textarea></label>
+</div></section></div>
+<section class="painel bloco" id="caracteristicas"><h2><i aria-hidden="true" class="bi bi-rulers"></i> Características técnicas</h2>
+<p class="ajuda">Deixe a unidade em branco quando ela não estiver confirmada. A ficha mostrará a unidade como pendente.</p>
+<div class="campos tres">{% for c in caracteristicas %}{% set a = atributos.get(c.campo) or {} %}
+<div class="medida"><label for="c-{{ c.campo }}">{{ c.rotulo }}</label><div class="medida-campos"><input id="c-{{ c.campo }}" name="{{ c.campo }}" class="form-control" value="{{ a.valor or '' }}" inputmode="{{ 'numeric' if c.contagem else 'decimal' }}" autocomplete="off">
+{% if not c.contagem %}<select name="unidade_{{ c.campo }}" class="form-select" aria-label="Unidade de {{ c.rotulo|lower }}"><option value="">Pendente</option>{% for u in c.unidades %}<option {% if a.unidade == u %}selected{% endif %}>{{ u }}</option>{% endfor %}</select>{% endif %}</div></div>
+{% endfor %}</div></section>
+<section class="painel bloco" id="referencias"><h2><i aria-hidden="true" class="bi bi-tags"></i> Referências de fornecedores</h2>
+{% if not fornecedores %}<p>Para vincular um código de origem, <a href="{{ url_for('empresas.fornecedores') }}">cadastre um fornecedor</a>.</p>{% endif %}
+<div id="linhas" class="linhas">{% for ref in refs or [{}] %}{{ linha(ref) }}{% endfor %}</div>
+<template id="nova-referencia">{{ linha({}) }}</template>
+<button class="botao secundario" type="button" id="adicionar" data-modelo="nova-referencia" data-destino="linhas"><i aria-hidden="true" class="bi bi-plus"></i> Adicionar referência</button>
+</section>
+<section class="painel bloco" id="aplicacoes"><h2><i aria-hidden="true" class="bi bi-car-front"></i> Aplicações</h2>
+<p class="ajuda">Preencha montadora e modelo só quando a associação estiver confirmada. Caso contrário, copie o trecho original.</p>
+<div id="linhas-aplicacao" class="linhas">{% for a in aplicacoes or [{}] %}{{ linha_aplicacao(a) }}{% endfor %}</div>
+<template id="nova-aplicacao">{{ linha_aplicacao({}) }}</template>
+<button class="botao secundario" type="button" data-modelo="nova-aplicacao" data-destino="linhas-aplicacao"><i aria-hidden="true" class="bi bi-plus"></i> Adicionar aplicação</button>
+</section>
+<section class="painel bloco" id="midias"><h2><i aria-hidden="true" class="bi bi-images"></i> Fotos e desenhos</h2>
+{% if midias %}<div class="galeria">{% for m in midias %}<figure><img src="{{ url_for('.midia', midia_id=m.id) }}" alt="{{ tipos_midia[m.tipo] }}" loading="lazy"><figcaption>{{ tipos_midia[m.tipo] }}
+{% if m.tipo == 'foto' %}<label class="opcao"><input type="radio" name="principal_midia" value="{{ m.id }}"{% if m.principal %} checked{% endif %}> Foto principal</label>{% endif %}
+<label class="opcao"><input type="checkbox" name="remover_midia" value="{{ m.id }}"> Remover</label></figcaption></figure>{% endfor %}</div>
+{% if midias|selectattr('tipo', 'equalto', 'foto')|list %}<label class="opcao"><input type="radio" name="principal_midia" value=""{% if not principal %} checked{% endif %}> Sem foto principal</label>{% endif %}{% endif %}
+<div class="campos tres envio">
+<label>Nova foto principal<input type="file" name="foto_principal" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<label>Outras fotos<input type="file" name="fotos" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
+<label>Desenhos técnicos<input type="file" name="desenhos" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
+</div>
+{% if erro %}<p class="ajuda">Se a gravação for recusada, selecione os arquivos novamente.</p>{% endif %}
+</section>
+<div class="rodape"><a class="botao" href="{{ url_for('.detalhes', produto_id=editando) if editando else url_for('paginas.catalogo') }}">Cancelar</a><button class="botao primario"><i aria-hidden="true" class="bi bi-check-lg"></i> Salvar peça</button></div>
+</form>{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'layouts/base.html' %}
+{% block titulo %}Catálogo de peças{% endblock %}
+{% block conteudo %}
+{% set filtrando = filtros.values()|select|list %}
+<form method="get" class="pesquisa" id="pesquisa">
+<input type="hidden" name="categoria" value="{{ filtros.categoria }}">
+<input type="hidden" name="modo" value="{{ modo }}">
+<div class="barra"><div class="busca"><button aria-label="Buscar" title="Buscar"><i aria-hidden="true" class="bi bi-search"></i></button><input name="q" type="search" aria-label="Buscar por código ou peça" placeholder="Buscar por código, nome ou aplicação" value="{{ filtros.q }}"></div>
+<button type="button" class="botao filtros-btn" aria-controls="filtros" aria-expanded="{{ 'true' if avancados else 'false' }}"><i aria-hidden="true" class="bi bi-sliders"></i> Filtros</button>
+<a class="botao primario" href="{{ url_for('.cadastro') }}"><i aria-hidden="true" class="bi bi-plus-lg"></i> Nova peça</a></div>
+<div id="filtros" class="painel filtros" {% if not avancados %}hidden{% endif %}>
+<label>Fornecedor<select name="fornecedor" class="form-select"><option value="">Todos os fornecedores</option>{% for f in fornecedores %}<option value="{{ f.id }}" {% if filtros.fornecedor == f.id|string %}selected{% endif %}>{{ f.nome }}</option>{% endfor %}</select></label>
+<label>Tensão (V)<input name="tensao" class="form-control" inputmode="decimal" value="{{ filtros.tensao }}" placeholder="12 ou 24"></label>
+<label>Montadora<input name="montadora" class="form-control" value="{{ filtros.montadora }}"></label>
+<label>Modelo<input name="modelo" class="form-control" value="{{ filtros.modelo }}"></label>
+<label>Característica<select name="campo" class="form-select"><option value="">Qualquer medida</option>{% for c in caracteristicas if c.campo != 'tensao' %}<option value="{{ c.campo }}" {% if filtros.campo == c.campo %}selected{% endif %}>{{ c.rotulo }}{% if c.unidades %} ({{ c.unidades|join(', ') }}){% endif %}</option>{% endfor %}</select></label>
+<label>Valor<input name="medida" class="form-control" inputmode="decimal" value="{{ filtros.medida }}"></label>
+<button class="botao secundario" type="submit">Aplicar filtros</button>
+<p class="ajuda amplo">Medidas sem unidade confirmada não entram nos filtros numéricos.</p></div>
+<h2>Categorias</h2>
+<div class="categorias">
+{% set opcoes = ['Induzidos','Bobinas','Solenoides'] %}
+{% for categoria in [''] + opcoes + categorias|reject('in', opcoes)|list %}
+<a href="{{ url_for('paginas.catalogo', modo=modo, **dict(filtros, categoria=categoria)) }}" class="categoria {% if filtros.categoria == categoria %}selecionada{% endif %}" {% if filtros.categoria == categoria %}aria-current="true"{% endif %}><span class="categoria-icone cor-{{ loop.index0 % 4 }}"><i aria-hidden="true" class="bi bi-{{ ['boxes','gear-wide-connected','layers','plug'][loop.index0 % 4] }}"></i></span>{{ categoria or 'Todas as peças' }}</a>
+{% endfor %}
+</div>
+</form>
+{% for aviso in avisos %}<div role="alert" class="alert alert-warning bloco">{{ aviso }}</div>{% endfor %}
+<div class="resultados"><h2>{{ produtos|length }} {{ 'peça encontrada' if produtos|length == 1 else 'peças encontradas' }}</h2>
+<div class="acoes">
+{% if filtrando %}<a href="{{ url_for('paginas.catalogo', modo=modo) }}">Limpar filtros</a>{% endif %}
+{% for opcao, icone, titulo in [('cartoes','grid','Cartões'),('lista','list-ul','Lista')] %}
+<a class="modo {% if modo == opcao %}ativo{% endif %}" href="{{ url_for('paginas.catalogo', modo=opcao, **filtros) }}" aria-label="{{ titulo }}" title="{{ titulo }}" {% if modo == opcao %}aria-current="true"{% endif %}><i aria-hidden="true" class="bi bi-{{ icone }}"></i></a>{% endfor %}
+</div></div>
+{% if produtos %}
+<div class="produtos {{ modo }}">
+{% for p in produtos %}<article class="painel peca">{% if p.foto %}<img class="ilustracao foto" src="{{ url_for('.midia', midia_id=p.foto) }}" alt="Foto de {{ p.nome }}" loading="lazy">{% else %}<div class="ilustracao" aria-hidden="true"><i aria-hidden="true" class="bi bi-box"></i></div>{% endif %}
+<div class="peca-texto"><span class="codigo">{{ p.codigo_etb }}</span><h3>{{ p.nome }}</h3>
+{% if p.codigos %}<p>Ref. {{ p.codigos }}</p>{% elif p.categoria %}<p>{{ p.categoria }}</p>{% endif %}
+{% if p.tensao %}<p><i aria-hidden="true" class="bi bi-lightning-charge"></i> {{ p.tensao }}</p>{% endif %}
+{% if p.fornecedores %}<p><i aria-hidden="true" class="bi bi-truck"></i> {{ p.fornecedores }}</p>{% endif %}
+{% if p.motivos %}<ul class="motivos" aria-label="Motivos da correspondência">{% for m in p.motivos %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}</div>
+<a class="botao secundario" href="{{ url_for('.detalhes', produto_id=p.id) }}">Ver detalhes</a></article>{% endfor %}
+</div>
+{% else %}<div class="painel vazio"><span class="vazio-icone"><i aria-hidden="true" class="bi bi-{{ 'search' if filtrando else 'boxes' }}"></i></span>
+{% if filtrando %}<h3>Nenhuma peça encontrada</h3><p>Experimente outro código, nome ou filtro.</p>{% else %}<h3>Seu catálogo está vazio</h3><p>Cadastre a primeira peça para começar a consultar.</p><a class="botao primario" href="{{ url_for('.cadastro') }}"><i aria-hidden="true" class="bi bi-plus-lg"></i> Cadastrar primeira peça</a>{% endif %}</div>{% endif %}
+{% endblock %}

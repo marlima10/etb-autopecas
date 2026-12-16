@@ -1,0 +1,256 @@
+{
+  "aviso": "Transcrição preliminar de quatro recortes. Conferir símbolos, identificadores e aplicações no PDF integral antes de vincular. As mídias indicam tipos visíveis, sem anexos.",
+  "fichas": [
+    {
+      "print": 1,
+      "fornecedor": null,
+      "pdf": null,
+      "pagina": null,
+      "codigo_etb": null,
+      "estado": "pendente",
+      "codigo_lido": "ZM 4-382",
+      "observacao": "Preservar o rótulo CAP. Confirmar sua função e a categoria da peça no PDF.",
+      "codigos": [
+        {
+          "tipo": "cap",
+          "marca": "ZM",
+          "codigo": "4-382.91"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "BOSCH",
+          "codigo": "0.001.108.183"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "BOSCH",
+          "codigo": "0.001.108.400"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "BOSCH",
+          "codigo": "0.001.108.471"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "BOSCH",
+          "codigo": "0.001.109.364"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "CITROËN",
+          "codigo": "5802F6"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "CITROËN",
+          "codigo": "5802W5"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "CITROËN",
+          "codigo": "96253825"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "FIAT",
+          "codigo": "1342792080"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "FIAT",
+          "codigo": "9625382480"
+        },
+        {
+          "tipo": "motor_partida",
+          "marca": "PSA",
+          "codigo": "9648111680"
+        },
+        {
+          "tipo": "substitui",
+          "marca": "BOSCH",
+          "codigo": "2.339.305.018"
+        },
+        {
+          "tipo": "substitui",
+          "marca": "PEUGEOT",
+          "codigo": "583689"
+        }
+      ],
+      "aplicacoes": [
+        "CHEVROLET: Tracker",
+        "CITROËN: Berlingo, C-Crosser, C15, C4, C5, C8, DS, Evasion, Jumper, Jumpy, Visa, XM, Xantia, Xsara, ZX",
+        "FIAT: Ducato, Scudo, Ulysse",
+        "HYUNDAI: Lantra",
+        "LANCIA: Phedra, Zeta",
+        "MITSUBISHI: Outlander",
+        "PEUGEOT: 206, 306, 307, 308, 4007, 405, 406, 407, 508, 605, 607, 806, 807, Boxer, Partner",
+        "SUZUKI: Grand Vitara"
+      ],
+      "atributos": [
+        {
+          "campo": "tensao",
+          "valor_lido": "12",
+          "unidade": "V"
+        }
+      ],
+      "midias": [
+        "foto",
+        "desenho_tecnico"
+      ]
+    },
+    {
+      "print": 2,
+      "fornecedor": null,
+      "pdf": null,
+      "pagina": null,
+      "codigo_etb": null,
+      "estado": "pendente",
+      "codigo_lido": "MCM013PE-C",
+      "observacao": "Conferir 0/O, o significado de (9,6) e a função da referência Bosch no arquivo original.",
+      "codigos": [
+        {
+          "tipo": "citada",
+          "marca": "BOSCH",
+          "codigo": "6033AD1258"
+        }
+      ],
+      "aplicacoes": [
+        "Ford F250 F350 F4000"
+      ],
+      "atributos": [
+        {
+          "campo": "tensao",
+          "valor_lido": "12",
+          "unidade": "V"
+        }
+      ],
+      "midias": [
+        "foto"
+      ],
+      "descricao_lida": "BOBINA DE CAMPO - F-250 (9,6) 12V - (C/ PORTA ESCOVAS) NA CARCAÇA"
+    },
+    {
+      "print": 3,
+      "fornecedor": null,
+      "pdf": null,
+      "pagina": null,
+      "codigo_etb": null,
+      "estado": "pendente",
+      "codigo_lido": "4010",
+      "observacao": "Conferir SCANIA IF e o prefixo BB no PDF. O rótulo Dentes/Estrias é combinado.",
+      "codigos": [
+        {
+          "tipo": "original",
+          "marca": null,
+          "codigo": "BB-2.004.014.975"
+        }
+      ],
+      "aplicacoes": [
+        "SCANIA IF"
+      ],
+      "atributos": [
+        {
+          "campo": "tensao",
+          "valor_lido": "24",
+          "unidade": "V"
+        },
+        {
+          "campo": "comprimento",
+          "valor_lido": "337",
+          "unidade": "mm"
+        },
+        {
+          "campo": "dentes_estrias",
+          "valor_lido": "10",
+          "unidade": null
+        },
+        {
+          "campo": "diametro_massa",
+          "valor_lido": "74,9",
+          "unidade": "mm"
+        },
+        {
+          "campo": "diametro_coletor",
+          "valor_lido": "45",
+          "unidade": "mm"
+        },
+        {
+          "campo": "laminas",
+          "valor_lido": "21",
+          "unidade": null
+        }
+      ],
+      "midias": [
+        "foto"
+      ],
+      "marca_indicada": "BOSCH"
+    },
+    {
+      "print": 4,
+      "fornecedor": null,
+      "pdf": null,
+      "pagina": null,
+      "codigo_etb": null,
+      "estado": "pendente",
+      "codigo_lido": "914004",
+      "observacao": "Substitui indica apenas MITSUBISHI. Não inferir um código. Confirmar a segunda referência e as unidades omitidas no PDF.",
+      "codigos": [
+        {
+          "tipo": "original",
+          "marca": null,
+          "codigo": "MD619164"
+        },
+        {
+          "tipo": "original",
+          "marca": null,
+          "codigo": "233100M210"
+        },
+        {
+          "tipo": "original",
+          "marca": null,
+          "codigo": "M106X57671"
+        }
+      ],
+      "aplicacoes": [
+        "Nissan, Toyota, Mitsubishi, John Deere, F-1000"
+      ],
+      "atributos": [
+        {
+          "campo": "tensao",
+          "valor_lido": "12",
+          "unidade": "V"
+        },
+        {
+          "campo": "diametro_coletor",
+          "valor_lido": "29",
+          "unidade": "mm"
+        },
+        {
+          "campo": "comprimento",
+          "valor_lido": "106.5",
+          "unidade": null
+        },
+        {
+          "campo": "diametro",
+          "valor_lido": "53.6",
+          "unidade": null
+        },
+        {
+          "campo": "laminas",
+          "valor_lido": "29",
+          "unidade": null
+        },
+        {
+          "campo": "dentes",
+          "valor_lido": "9",
+          "unidade": null
+        }
+      ],
+      "midias": [
+        "foto"
+      ],
+      "substitui_texto": "MITSUBISHI"
+    }
+  ]
+}
